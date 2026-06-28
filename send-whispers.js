@@ -63,9 +63,13 @@ async function sendWhispers() {
     const { token, member, lang } = user.data;
     if (!token || !member) continue;
 
-    const msgs = MESSAGES[member]?.[lang] || MESSAGES.taehyun.ar;
+    const msgs = MESSAGES[member]?.[lang];
+    if (!msgs) {
+      console.error(`Skipping ${user.id}: no messages for member="${member}" lang="${lang}"`);
+      continue;
+    }
     const msg = msgs[Math.floor(Math.random() * msgs.length)];
-    const name = NAMES[member] || "Tubatu's Whisper";
+    const name = NAMES[member];
 
     try {
       await messaging.send({
